@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="theme-color" content="#0c1017" />
+    <link rel="icon" type="image/jpeg" href="/cat-logo.jpg" />
+    <title>《单眼皮猫定制版》90坦克PLUS</title>
+  </head>
+  <body>
+    <div id="app">
+      <!-- Three.js 3D WebGL Canvas Mount -->
+      <div id="canvas-wrap"></div>
+
+      <!-- Top Utility Bar -->
+      <div id="top-bar">
+        <div class="mini-brand-pill" id="top-brand-pill">
+          <img src="/cat-logo.jpg" alt="单眼皮猫Logo" class="mini-cat-avatar" />
+          <span>单眼皮猫定制版 · 90坦克PLUS</span>
+        </div>
+        <div class="top-actions">
+          <span id="ping-badge" class="status-pill hidden">延迟 --ms</span>
+          <button id="btn-PortraitTip" class="armor-btn btn-xs btn-gold portrait-only">
+            🔄 点此横屏全屏体验最佳
+          </button>
+          <button id="btn-sound" class="armor-btn btn-xs">🔊 音效</button>
+          <button id="btn-fullscreen" class="armor-btn btn-xs">⛶ 全屏</button>
+          <button id="btn-exit-battle" class="armor-btn btn-xs btn-danger hidden">✕ 退出</button>
+        </div>
+      </div>
+
+      <!-- SCREEN 1: HOME / ENTRY LOBBY (With Monolid Cat Brass Emblem!) -->
+      <section id="screen-home" class="overlay-screen">
+        <div class="lobby-panel armor-plate">
+          <span class="rivet tl"></span>
+          <span class="rivet tr"></span>
+          <span class="rivet bl"></span>
+          <span class="rivet br"></span>
+
+          <!-- Required Custom Monolid Cat Emblem & Edition Plaque -->
+          <div class="edition-plaque">
+            <div class="cat-medallion">
+              <img src="/cat-logo.jpg" alt="单眼皮猫专属Logo" class="cat-logo-img" />
+              <span class="medallion-ring"></span>
+            </div>
+            <div class="edition-text-wrap">
+              <span class="edition-sub">MONOLID CAT CUSTOM EDITION</span>
+              <span class="edition-title">《单眼皮猫定制版》</span>
+            </div>
+          </div>
+
+          <h1 class="hero-3d-title" data-text="90坦克PLUS">90坦克PLUS</h1>
+          <p class="hero-tagline">3D 立体沙盘 · 物理后坐力重炮 · 烟山8宝物 · 异地开房联机</p>
+
+          <!-- Stage Selector Bar -->
+          <div class="stage-picker-box">
+            <span class="picker-label">起始关卡</span>
+            <div class="picker-controls">
+              <button id="btn-stage-prev5" class="armor-btn btn-sm">-5</button>
+              <button id="btn-stage-prev" class="armor-btn btn-sm">◀</button>
+              <div class="stage-readout">
+                第 <strong id="home-stage-num">01</strong> 关
+                <small>/ 共35关</small>
+              </div>
+              <button id="btn-stage-next" class="armor-btn btn-sm">▶</button>
+              <button id="btn-stage-next5" class="armor-btn btn-sm">+5</button>
+            </div>
+          </div>
+
+          <!-- Primary 3D Mechanical Action Buttons -->
+          <div class="lobby-actions">
+            <button id="btn-single-start" class="armor-btn btn-lg btn-gold">
+              <span class="btn-icon">★</span>
+              <span class="btn-text">
+                <strong>单人闯关开战</strong>
+                <small>本地零延迟 · 经典35关</small>
+              </span>
+            </button>
+
+            <div class="lobby-coop-row">
+              <button id="btn-create-room" class="armor-btn btn-md btn-emerald">
+                <span class="btn-icon">🏠</span>
+                <span class="btn-text">
+                  <strong>创建联机房</strong>
+                  <small>生成4位房号拉好友</small>
+                </span>
+              </button>
+
+              <button id="btn-open-join" class="armor-btn btn-md btn-steel">
+                <span class="btn-icon">🔑</span>
+                <span class="btn-text">
+                  <strong>输入房号加入</strong>
+                  <small>双人合作守老鹰</small>
+                </span>
+              </button>
+            </div>
+          </div>
+
+          <div class="rules-strip">
+            <span>✓ 无友军误伤/不冻队友</span>
+            <span>✓ 敌军禁吃宝物</span>
+            <span>✓ 烟山手枪&amp;装甲船</span>
+            <span>✓ 支持借队友命</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- MODAL: 3D MECHANICAL KEYPAD FOR JOINING 4-DIGIT ROOM (Zero Soft-Keyboard Hassle on vivo X200!) -->
+      <section id="modal-join" class="overlay-screen hidden">
+        <div class="keypad-panel armor-plate">
+          <span class="rivet tl"></span>
+          <span class="rivet tr"></span>
+          <span class="rivet bl"></span>
+          <span class="rivet br"></span>
+
+          <div class="modal-header">
+            <h3>🔑 输入 4 位房间号加入战局</h3>
+            <button id="btn-close-join" class="armor-btn btn-xs">✕ 关闭</button>
+          </div>
+
+          <div class="code-display-slots" id="join-code-slots">
+            <span class="code-digit">_</span>
+            <span class="code-digit">_</span>
+            <span class="code-digit">_</span>
+            <span class="code-digit">_</span>
+          </div>
+
+          <div class="mech-keypad" id="mech-keypad">
+            <button class="armor-btn key-btn" data-key="1">1</button>
+            <button class="armor-btn key-btn" data-key="2">2</button>
+            <button class="armor-btn key-btn" data-key="3">3</button>
+            <button class="armor-btn key-btn" data-key="4">4</button>
+            <button class="armor-btn key-btn" data-key="5">5</button>
+            <button class="armor-btn key-btn" data-key="6">6</button>
+            <button class="armor-btn key-btn" data-key="7">7</button>
+            <button class="armor-btn key-btn" data-key="8">8</button>
+            <button class="armor-btn key-btn" data-key="9">9</button>
+            <button class="armor-btn key-btn btn-danger" data-key="CLR">清空</button>
+            <button class="armor-btn key-btn" data-key="0">0</button>
+            <button class="armor-btn key-btn btn-emerald" data-key="OK">进入</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCREEN 2: MULTIPLAYER WAITING ROOM -->
+      <section id="screen-room" class="overlay-screen hidden">
+        <div class="room-panel armor-plate">
+          <span class="rivet tl"></span>
+          <span class="rivet tr"></span>
+          <span class="rivet bl"></span>
+          <span class="rivet br"></span>
+
+          <div class="room-top-row">
+            <div class="room-brand">
+              <img src="/cat-logo.jpg" alt="猫Logo" class="room-cat-icon" />
+              <span>联机作战候战室</span>
+            </div>
+            <button id="btn-leave-room" class="armor-btn btn-xs btn-danger">退出房间</button>
+          </div>
+
+          <div class="room-code-banner">
+            <div class="code-box">
+              <span class="code-caption">4位房间号</span>
+              <strong id="room-code-text">----</strong>
+            </div>
+            <button id="btn-copy-invite" class="armor-btn btn-sm btn-gold">
+              📋 复制一键进房链接
+            </button>
+          </div>
+
+          <div class="seats-grid">
+            <div class="seat-card seat-p1" id="seat-card-1">
+              <div class="seat-badge">1P 黄金重坦</div>
+              <div class="seat-name" id="seat-1-name">等待中...</div>
+              <div class="seat-status" id="seat-1-status">--</div>
+            </div>
+            <div class="seat-card seat-p2" id="seat-card-2">
+              <div class="seat-badge">2P 翡翠战坦</div>
+              <div class="seat-name" id="seat-2-name">等待好友加入...</div>
+              <div class="seat-status" id="seat-2-status">发房号或链接给好友</div>
+            </div>
+          </div>
+
+          <div class="stage-picker-box" id="room-stage-box">
+            <span class="picker-label">作战关卡</span>
+            <div class="picker-controls">
+              <button id="btn-room-stage-prev" class="armor-btn btn-sm">◀</button>
+              <div class="stage-readout">
+                第 <strong id="room-stage-num">01</strong> 关
+              </div>
+              <button id="btn-room-stage-next" class="armor-btn btn-sm">▶</button>
+            </div>
+          </div>
+
+          <div class="room-bottom-actions">
+            <button id="btn-room-action" class="armor-btn btn-lg btn-gold">
+              <strong>开始双人合作作战</strong>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCREEN 3: IN-GAME 3D ARMORED HUD & VIVO X200 TOUCH CONTROLS -->
+      <section id="screen-hud" class="hidden">
+        <!-- Right-Top 3D Armored Status Plaque -->
+        <aside class="battle-sidebar armor-plate-mini">
+          <div class="hud-stage-row">
+            <img src="/cat-logo.jpg" alt="猫徽章" class="hud-cat-badge" />
+            <div class="hud-stage-label">
+              <small>STAGE</small>
+              <strong id="hud-stage-val">01</strong>
+            </div>
+          </div>
+
+          <!-- 3D Relief Mini Enemy Tank Icons (20 count) -->
+          <div class="enemy-icons-wrap">
+            <div class="enemy-count-title">
+              敌军剩余 <strong id="hud-enemy-count">20</strong>
+            </div>
+            <div id="hud-enemy-grid" class="enemy-relief-grid"></div>
+          </div>
+
+          <!-- 1P & 2P Metallic Life & Upgrade Plates -->
+          <div class="player-plates">
+            <div class="p-plate p1-plate" id="hud-p1-card">
+              <div class="p-plate-head">
+                <span class="p-tag">1P</span>
+                <span id="hud-p1-tier" class="p-tier">★0</span>
+                <span id="hud-p1-boat" class="p-boat hidden">⛵</span>
+              </div>
+              <div class="p-plate-body">
+                <span>命 <strong id="hud-p1-lives">3</strong></span>
+                <span id="hud-p1-score" class="p-score">0</span>
+              </div>
+            </div>
+
+            <div class="p-plate p2-plate hidden" id="hud-p2-card">
+              <div class="p-plate-head">
+                <span class="p-tag">2P</span>
+                <span id="hud-p2-tier" class="p-tier">★0</span>
+                <span id="hud-p2-boat" class="p-boat hidden">⛵</span>
+              </div>
+              <div class="p-plate-body">
+                <span>命 <strong id="hud-p2-lives">3</strong></span>
+                <span id="hud-p2-score" class="p-score">0</span>
+              </div>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Center Stage Curtain / Powerup Toast / Result Modal -->
+        <div id="battle-banner" class="battle-banner hidden">
+          <div class="banner-inner armor-plate">
+            <h2 id="banner-title">STAGE 01</h2>
+            <p id="banner-sub">守护金色老鹰 · 歼灭敌军装甲群</p>
+            <div id="banner-actions" class="banner-actions hidden">
+              <button id="btn-rematch" class="armor-btn btn-md btn-gold">再来一局</button>
+              <button id="btn-back-lobby" class="armor-btn btn-md btn-steel">返回主界面</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="powerup-toast" class="powerup-toast hidden"></div>
+
+        <!-- Borrow Teammate Life Floating 3D Button (Co-op 0 lives!) -->
+        <button id="btn-borrow-life" class="armor-btn btn-gold borrow-btn hidden">
+          ⚡ 借队友一命立即复活参战！
+        </button>
+
+        <!-- Left 3D Mechanical Cross D-Pad (Single-thumb continuous slide tracking!) -->
+        <div id="touch-dpad-zone" class="touch-dpad-zone">
+          <div class="dpad-housing">
+            <div class="dpad-arm dpad-up" id="dpad-up">▲</div>
+            <div class="dpad-arm dpad-left" id="dpad-left">◀</div>
+            <div class="dpad-center"></div>
+            <div class="dpad-arm dpad-right" id="dpad-right">▶</div>
+            <div class="dpad-arm dpad-down" id="dpad-down">▼</div>
+          </div>
+        </div>
+
+        <!-- Right 3D Giant Arcade Armored Fire Button -->
+        <div id="touch-fire-zone" class="touch-fire-zone">
+          <button id="btn-touch-fire" class="arcade-fire-btn" aria-label="开炮">
+            <span class="fire-cap">
+              <strong>开炮</strong>
+              <small>按住连发</small>
+            </span>
+          </button>
+        </div>
+      </section>
+    </div>
+
+    <script type="module" src="/src/client/main.ts"></script>
+  </body>
+</html>

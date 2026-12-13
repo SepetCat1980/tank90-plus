@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: tank90-plus-cat
+    runtime: docker
+    plan: free
+    region: singapore
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production

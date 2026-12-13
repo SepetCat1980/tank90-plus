@@ -1,0 +1,25 @@
+{
+  "name": "tank90-plus-monolid-cat",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "《单眼皮猫定制版》90坦克PLUS - 3D WebGL Multiplayer Battle City / Tank 1990",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "server": "tsx src/server/index.ts",
+    "start": "npm run build && tsx src/server/index.ts"
+  },
+  "dependencies": {
+    "three": "^0.170.0",
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/three": "^0.170.0",
+    "@types/ws": "^8.5.13",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.3"
+  }
+}
